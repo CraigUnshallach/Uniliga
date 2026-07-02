@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UNILIGA — Hochschul-Esport Deutschland</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --primary:        #37368B;
+    --secondary:      #00E9C6;
+    --black:          #060606;
+    --white:          #FFFFFF;
+    --primary-accent: #07004D;
+    --secondary-accent:#C3FDF5;
+    --body-grey:      #575757;
+    --surface:        #F7F8FC;
+    --border:         rgba(55,54,139,0.12);
+    --ff-title:       'Montserrat', 'Myriad Pro', sans-serif;
+    --ff-body:        'Inter', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--white); color: var(--body-grey); font-family: var(--ff-body); font-weight: 400; line-height: 1.65; overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    height: 68px; background: var(--white); border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; padding: 0 60px; gap: 0;
+  }
+  .nav-logo { text-decoration: none; display: flex; align-items: center; gap: 10px; margin-right: auto; }
+  .nav-logo-mark {
+    width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .nav-logo-mark span { font-family: var(--ff-title); font-weight: 900; font-size: 13px; color: var(--white); }
+  .nav-wordmark { font-family: var(--ff-title); font-weight: 900; font-size: 18px; letter-spacing: 0.08em; color: var(--primary); }
+  .nav-wordmark em { color: var(--secondary); font-style: normal; }
+  .nav-links { display: flex; align-items: center; gap: 36px; list-style: none; margin-right: 40px; }
+  .nav-links a { font-family: var(--ff-body); font-weight: 500; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--primary); text-decoration: none; opacity: 0.65; transition: opacity 0.2s; }
+  .nav-links a:hover { opacity: 1; }
+  .nav-cta { font-family: var(--ff-body); font-weight: 600; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--white); background: var(--primary); border: none; padding: 10px 24px; cursor: pointer; text-decoration: none; transition: background 0.2s; }
+  .nav-cta:hover { background: var(--primary-accent); }
+
+  /* HERO */
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; padding-top: 68px; overflow: hidden; }
+  .hero-left {
+    background: var(--primary); display: flex; flex-direction: column; justify-content: center;
+    padding: 80px 64px 80px 80px; position: relative; overflow: hidden;
+  }
+  .hero-left::before { content:''; position:absolute; top:-80px; right:-80px; width:360px; height:360px; border:70px solid rgba(0,233,198,0.09); border-radius:50%; pointer-events:none; }
+  .hero-left::after { content:''; position:absolute; bottom:-100px; left:20px; width:240px; height:240px; border:50px solid rgba(0,233,198,0.06); border-radius:50%; pointer-events:none; }
+  .hero-eyebrow { display:inline-flex; align-items:center; gap:10px; font-family:var(--ff-body); font-weight:600; font-size:11px; letter-spacing:0.25em; text-transform:uppercase; color:var(--secondary); margin-bottom:24px; position:relative; z-index:1; }
+  .hero-eyebrow::before { content:''; width:20px; height:2px; background:var(--secondary); }
+  .hero-title { font-family:var(--ff-title); font-weight:900; font-size:clamp(50px,5.5vw,78px); line-height:0.95; text-transform:uppercase; letter-spacing:-0.01em; margin-bottom:24px; color:var(--white); position:relative; z-index:1; }
+  .hero-title .hl { color:var(--secondary); }
+  .hero-sub { font-family:var(--ff-body); font-size:16px; line-height:1.7; color:rgba(255,255,255,0.72); max-width:380px; margin-bottom:40px; position:relative; z-index:1; }
+  .hero-actions { display:flex; align-items:center; gap:16px; flex-wrap:wrap; position:relative; z-index:1; }
+  .btn-primary { display:inline-flex; align-items:center; gap:10px; font-family:var(--ff-body); font-weight:700; font-size:14px; letter-spacing:0.08em; text-transform:uppercase; color:var(--primary); background:var(--secondary); border:none; padding:15px 32px; cursor:pointer; text-decoration:none; transition:opacity 0.2s, transform 0.15s; }
+  .btn-primary:hover { opacity:0.88; transform:translateY(-2px); }
+  .btn-outline-white { display:inline-flex; align-items:center; gap:8px; font-family:var(--ff-body); font-weight:600; font-size:13px; letter-spacing:0.06em; text-transform:uppercase; color:var(--white); background:transparent; border:1.5px solid rgba(255,255,255,0.38); padding:14px 28px; cursor:pointer; text-decoration:none; transition:border-color 0.2s, background 0.2s; }
+  .btn-outline-white:hover { border-color:rgba(255,255,255,0.8); background:rgba(255,255,255,0.06); }
+  .hero-stats { display:flex; gap:0; margin-top:56px; padding-top:36px; border-top:1px solid rgba(255,255,255,0.14); position:relative; z-index:1; }
+  .hero-stat { flex:1; padding-right:24px; border-right:1px solid rgba(255,255,255,0.14); margin-right:24px; }
+  .hero-stat:last-child { border-right:none; margin-right:0; padding-right:0; }
+  .stat-num { font-family:var(--ff-title); font-weight:900; font-size:38px; color:var(--white); line-height:1; margin-bottom:4px; }
+  .stat-num em { color:var(--secondary); font-style:normal; }
+  .stat-label { font-family:var(--ff-body); font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:rgba(255,255,255,0.45); }
+
+  /* hero right */
+  .hero-right { position:relative; overflow:hidden; background:#1a1a2e; }
+  .hero-img-main { width:100%; height:100%; object-fit:cover; display:block; filter:saturate(0.8) brightness(0.75); }
+  .hero-right-overlay { position:absolute; inset:0; background:linear-gradient(135deg,rgba(7,0,77,0.45) 0%,transparent 65%); }
+  .hero-live-card {
+    position:absolute; bottom:44px; left:28px; right:28px;
+    background:rgba(6,6,6,0.84); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+    border:1px solid rgba(0,233,198,0.28); padding:20px 24px;
+  }
+  .live-badge { display:inline-flex; align-items:center; gap:6px; font-family:var(--ff-body); font-size:10px; font-weight:600; letter-spacing:0.2em; text-transform:uppercase; color:#ff4455; margin-bottom:12px; }
+  .live-dot { width:6px; height:6px; border-radius:50%; background:#ff4455; animation:blink 1.4s ease infinite; }
+  @keyframes blink { 0%,100%{opacity:1}50%{opacity:0.25} }
+  .live-match-row { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .live-team { display:flex; flex-direction:column; align-items:center; gap:4px; flex:1; }
+  .live-team-abbr { font-family:var(--ff-title); font-weight:900; font-size:24px; color:var(--white); letter-spacing:0.05em; }
+  .live-team-name { font-size:10px; color:rgba(255,255,255,0.45); text-align:center; }
+  .live-score { font-family:var(--ff-title); font-weight:900; font-size:36px; color:var(--secondary); letter-spacing:-0.02em; }
+  .live-game-label { font-size:10px; color:rgba(255,255,255,0.35); text-align:center; margin-top:2px; }
+
+  /* TICKER */
+  .ticker-band { background:var(--primary-accent); padding:12px 0; overflow:hidden; }
+  .ticker-track { display:flex; animation:ticker 30s linear infinite; white-space:nowrap; }
+  @keyframes ticker { 0%{transform:translateX(0)}100%{transform:translateX(-50%)} }
+  .ticker-item { display:inline-flex; align-items:center; gap:12px; padding:0 32px; font-family:var(--ff-body); font-weight:600; font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:#FFFFFF; }
+
+  /* SECTION SHARED */
+  .section-eyebrow { display:inline-flex; align-items:center; gap:10px; font-family:var(--ff-body); font-weight:600; font-size:11px; letter-spacing:0.25em; text-transform:uppercase; color:var(--secondary); margin-bottom:14px; }
+  .section-eyebrow::before { content:''; width:16px; height:2px; background:var(--secondary); }
+  .section-eyebrow.dark::before { background:var(--primary); }
+  .section-eyebrow.dark { color:var(--primary); }
+  .section-title { font-family:var(--ff-title); font-weight:900; font-size:clamp(34px,4vw,56px); line-height:0.95; text-transform:uppercase; letter-spacing:-0.01em; }
+  .section-title .p { color:var(--primary); }
+  .section-title .s { color:var(--secondary); }
+  .section-title .g { color:#C5C5D8; }
+
+  /* GAMES */
+  .games-section { padding:120px 0; background:var(--white); }
+  .games-inner { max-width:1280px; margin:0 auto; padding:0 80px; }
+  .games-header { display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:52px; }
+  .btn-outline-primary { display:inline-flex; align-items:center; gap:8px; font-family:var(--ff-body); font-weight:600; font-size:13px; letter-spacing:0.06em; text-transform:uppercase; color:var(--primary); background:transparent; border:1.5px solid var(--primary); padding:12px 22px; cursor:pointer; text-decoration:none; transition:all 0.2s; }
+  .btn-outline-primary:hover { background:var(--primary); color:var(--white); }
+  .games-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:3px; }
+  .game-card { position:relative; aspect-ratio:3/4; overflow:hidden; cursor:pointer; transition:transform 0.35s cubic-bezier(.25,.46,.45,.94); }
+  .game-card:hover { transform:scale(1.04); z-index:2; }
+  .game-card img { width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.5s ease; filter:saturate(0.65) brightness(0.75); }
+  .game-card:hover img { transform:scale(1.07); filter:saturate(0.85) brightness(0.85); }
+  .game-overlay { position:absolute; inset:0; background:linear-gradient(0deg,rgba(7,0,77,0.92) 0%,rgba(7,0,77,0.35) 48%,transparent 100%); transition:background 0.3s; }
+  .game-card:hover .game-overlay { background:linear-gradient(0deg,rgba(7,0,77,0.96) 0%,rgba(55,54,139,0.5) 55%,transparent 100%); }
+  .game-pill { position:absolute; top:14px; left:14px; background:var(--secondary); color:var(--primary-accent); font-family:var(--ff-body); font-weight:700; font-size:9px; letter-spacing:0.15em; text-transform:uppercase; padding:4px 10px; }
+  .game-info { position:absolute; bottom:0; left:0; right:0; padding:20px 18px 18px; }
+  .game-name { font-family:var(--ff-title); font-weight:900; font-size:15px; text-transform:uppercase; letter-spacing:0.04em; color:var(--white); line-height:1.1; margin-bottom:4px; }
+  .game-teams { font-size:11px; color:rgba(255,255,255,0.5); letter-spacing:0.04em; }
+  .game-arrow { position:absolute; bottom:18px; right:18px; width:30px; height:30px; border:1.5px solid rgba(0,233,198,0.5); display:flex; align-items:center; justify-content:center; opacity:0; transition:opacity 0.25s; }
+  .game-card:hover .game-arrow { opacity:1; }
+
+  /* HOW IT WORKS */
+  .how-section { overflow:hidden; }
+  .how-layout { display:grid; grid-template-columns:1fr 1fr; }
+  .how-left { background:var(--primary); padding:100px 64px 100px 80px; position:relative; overflow:hidden; }
+  .how-left::before { content:''; position:absolute; top:-120px; right:-120px; width:440px; height:440px; border:90px solid rgba(0,233,198,0.07); border-radius:50%; pointer-events:none; }
+  .how-left .section-eyebrow { position:relative; z-index:1; }
+  .how-left-title { font-family:var(--ff-title); font-weight:900; font-size:clamp(34px,3.5vw,52px); line-height:0.95; text-transform:uppercase; color:var(--white); margin-bottom:48px; position:relative; z-index:1; }
+  .how-left-title em { color:var(--secondary); font-style:normal; }
+  .steps-list { position:relative; z-index:1; }
+  .step-item { display:grid; grid-template-columns:52px 1fr; gap:20px; padding:26px 0; border-bottom:1px solid rgba(255,255,255,0.1); cursor:pointer; }
+  .step-item:last-child { border-bottom:none; }
+  .step-num { font-family:var(--ff-title); font-weight:900; font-size:36px; color:rgba(255,255,255,0.18); line-height:1; transition:color 0.25s; }
+  .step-item:hover .step-num, .step-item.active .step-num { color:var(--secondary); }
+  .step-content { padding-top:4px; }
+  .step-heading { font-family:var(--ff-title); font-weight:700; font-size:17px; text-transform:uppercase; color:var(--white); margin-bottom:6px; letter-spacing:0.03em; }
+  .step-desc { font-size:13px; color:rgba(255,255,255,0.58); line-height:1.65; }
+  .how-right { display:grid; grid-template-rows:1fr 1fr; gap:3px; background:#eee; }
+  .how-img-block { position:relative; overflow:hidden; }
+  .how-img-block img { width:100%; height:100%; object-fit:cover; display:block; }
+  .img-cap { position:absolute; bottom:0; left:0; right:0; background:linear-gradient(0deg,rgba(7,0,77,0.88) 0%,transparent 100%); padding:24px 22px 18px; }
+  .img-cap-text { font-family:var(--ff-title); font-weight:700; font-size:13px; text-transform:uppercase; color:var(--white); letter-spacing:0.06em; }
+
+  /* STANDINGS */
+  .standings-section { padding:120px 0; background:var(--surface); }
+  .standings-inner { max-width:1280px; margin:0 auto; padding:0 80px; }
+  .standings-layout { display:grid; grid-template-columns:1fr 380px; gap:56px; margin-top:60px; }
+  .table-wrap { background:var(--white); border:1px solid var(--border); overflow:hidden; }
+  .table-tabs { display:flex; border-bottom:1px solid var(--border); }
+  .tab { padding:14px 22px; font-family:var(--ff-body); font-weight:600; font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:var(--body-grey); cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-1px; transition:color 0.2s, border-color 0.2s; }
+  .tab.active { color:var(--primary); border-bottom-color:var(--secondary); }
+  .tab:hover:not(.active) { color:var(--primary); }
+  .thr, .trow { display:grid; grid-template-columns:44px 1fr 52px 52px 52px 80px; gap:8px; padding:13px 20px; align-items:center; }
+  .thr { background:var(--surface); padding:11px 20px; font-family:var(--ff-body); font-size:10px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:var(--body-grey); border-bottom:1px solid var(--border); }
+  .trow { border-bottom:1px solid var(--border); transition:background 0.15s; }
+  .trow:last-child { border-bottom:none; }
+  .trow:hover { background:var(--secondary-accent); }
+  .trow.lead { background:rgba(55,54,139,0.04); border-left:3px solid var(--secondary); }
+  .rrank { font-family:var(--ff-title); font-weight:900; font-size:18px; color:#ccc; text-align:center; }
+  .rrank.top { color:var(--secondary); }
+  .rteam-name { font-family:var(--ff-body); font-weight:600; font-size:14px; color:var(--black); }
+  .rteam-uni { font-size:11px; color:var(--body-grey); }
+  .rstat { font-size:13px; color:var(--body-grey); text-align:center; }
+  .rstat.b { font-weight:700; color:var(--black); }
+  .rform { display:flex; gap:3px; justify-content:center; }
+  .fd { width:9px; height:9px; border-radius:50%; }
+  .fd.w { background:var(--secondary); }
+  .fd.l { background:#ff5566; }
+  .fd.d { background:#ddd; }
+
+  /* side match card */
+  .side-card { background:var(--primary); padding:32px; position:sticky; top:90px; }
+  .side-eyebrow { font-family:var(--ff-body); font-weight:600; font-size:10px; letter-spacing:0.22em; text-transform:uppercase; color:var(--secondary); margin-bottom:8px; }
+  .side-title { font-family:var(--ff-title); font-weight:900; font-size:26px; text-transform:uppercase; color:var(--white); line-height:1.1; margin-bottom:22px; }
+  .side-img { width:100%; height:155px; object-fit:cover; display:block; margin-bottom:20px; filter:brightness(0.7) saturate(0.8); }
+  .vs-row { display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; }
+  .vs-team { font-family:var(--ff-title); font-weight:900; font-size:22px; text-transform:uppercase; }
+  .vs-team.a { color:var(--white); }
+  .vs-team.b { color:var(--white); }
+  .vs-sep { font-size:13px; color:rgba(255,255,255,0.3); }
+  .side-rows { border-top:1px solid rgba(255,255,255,0.12); padding-top:20px; }
+  .side-row { display:flex; justify-content:space-between; align-items:center; padding:7px 0; border-bottom:1px solid rgba(255,255,255,0.07); }
+  .side-row:last-child { border-bottom:none; }
+  .skey { font-size:12px; color:rgba(255,255,255,0.48); }
+  .sval { font-weight:600; font-size:12px; color:var(--white); }
+  .sval.hl { color:var(--secondary); }
+  .countdown { display:flex; gap:8px; margin-top:22px; }
+  .cd { flex:1; background:rgba(0,0,0,0.22); padding:12px 6px; text-align:center; }
+  .cdn { font-family:var(--ff-title); font-weight:900; font-size:24px; color:var(--white); line-height:1; }
+  .cdl { font-size:9px; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.35); margin-top:2px; }
+
+  /* FEATURE */
+  .feature-section { overflow:hidden; }
+  .feature-layout { display:grid; grid-template-columns:1fr 1fr; }
+  .feature-img-side { position:relative; min-height:520px; overflow:hidden; }
+  .feature-img-side img { width:100%; height:100%; object-fit:cover; display:block; }
+  .feature-text-side { background:var(--secondary-accent); padding:80px 60px 80px 64px; display:flex; flex-direction:column; justify-content:center; }
+  .feature-big-title { font-family:var(--ff-title); font-weight:900; font-size:clamp(36px,4vw,58px); line-height:0.95; text-transform:uppercase; letter-spacing:-0.01em; margin-bottom:20px; }
+  .feature-big-title .p { color:var(--primary); }
+  .feature-big-title .s { color:var(--secondary); }
+  .feature-body { font-size:15px; line-height:1.7; color:var(--body-grey); margin-bottom:36px; max-width:380px; }
+  .feature-stats { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:40px; }
+  .fstat { background:var(--white); padding:18px 18px 14px; border-left:3px solid var(--secondary); }
+  .fstat-n { font-family:var(--ff-title); font-weight:900; font-size:30px; color:var(--primary); line-height:1; margin-bottom:4px; }
+  .fstat-l { font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--body-grey); }
+
+  /* PARTNERS */
+  .partners-section { padding:72px 0; background:var(--white); border-top:1px solid var(--border); }
+  .partners-inner { max-width:1280px; margin:0 auto; padding:0 80px; }
+  .partners-label { text-align:center; font-size:11px; font-weight:600; letter-spacing:0.22em; text-transform:uppercase; color:var(--body-grey); margin-bottom:36px; opacity:0.55; }
+  .partners-row { display:flex; align-items:center; justify-content:center; gap:56px; flex-wrap:wrap; }
+  .partner-logo { font-family:var(--ff-title); font-weight:900; font-size:16px; letter-spacing:0.08em; color:rgba(55,54,139,0.18); text-transform:uppercase; filter:grayscale(1) opacity(0.3); transition:filter 0.2s; cursor:default; }
+  .partner-logo:hover { filter:none; }
+
+  /* CTA */
+  .cta-bg { background:var(--primary-accent); padding:100px 80px; display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; position:relative; overflow:hidden; }
+  .cta-bg::before { content:''; position:absolute; right:-140px; top:-140px; width:500px; height:500px; border:90px solid rgba(0,233,198,0.07); border-radius:50%; }
+  .cta-bg::after { content:''; position:absolute; left:-90px; bottom:-130px; width:340px; height:340px; border:70px solid rgba(0,233,198,0.05); border-radius:50%; }
+  .cta-text { position:relative; z-index:1; }
+  .cta-eyebrow { font-family:var(--ff-body); font-weight:600; font-size:11px; letter-spacing:0.25em; text-transform:uppercase; color:var(--secondary); margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+  .cta-eyebrow::before { content:''; width:16px; height:2px; background:var(--secondary); }
+  .cta-title { font-family:var(--ff-title); font-weight:900; font-size:clamp(40px,4.5vw,64px); line-height:0.95; text-transform:uppercase; color:var(--white); margin-bottom:20px; }
+  .cta-title em { color:var(--secondary); font-style:normal; }
+  .cta-body { font-size:15px; color:rgba(255,255,255,0.62); line-height:1.7; max-width:400px; }
+  .cta-right { position:relative; z-index:1; }
+  .cta-card { background:var(--white); padding:36px; }
+  .cta-card-title { font-family:var(--ff-title); font-weight:900; font-size:20px; text-transform:uppercase; color:var(--primary); margin-bottom:6px; }
+  .cta-card-sub { font-size:13px; color:var(--body-grey); margin-bottom:28px; line-height:1.5; }
+  .form-row { display:flex; flex-direction:column; gap:12px; margin-bottom:20px; }
+  .form-input { width:100%; padding:13px 16px; font-family:var(--ff-body); font-size:14px; color:var(--black); background:var(--surface); border:1.5px solid var(--border); outline:none; transition:border-color 0.2s; }
+  .form-input:focus { border-color:var(--primary); }
+  .form-input::placeholder { color:#aaa; }
+  .btn-full { width:100%; padding:15px; font-family:var(--ff-body); font-weight:700; font-size:14px; letter-spacing:0.08em; text-transform:uppercase; background:var(--primary); color:var(--white); border:none; cursor:pointer; transition:background 0.2s; }
+  .btn-full:hover { background:var(--secondary); color:var(--primary); }
+  .form-note { font-size:11px; color:var(--body-grey); text-align:center; margin-top:12px; opacity:0.65; }
+
+  /* FOOTER */
+  footer { background:var(--black); padding:72px 0 36px; }
+  .footer-inner { max-width:1280px; margin:0 auto; padding:0 80px; }
+  .footer-top { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:60px; margin-bottom:52px; }
+  .footer-logo-text { font-family:var(--ff-title); font-weight:900; font-size:22px; letter-spacing:0.08em; color:var(--white); margin-bottom:12px; }
+  .footer-logo-text em { color:var(--secondary); font-style:normal; }
+  .footer-tagline { font-size:13px; color:rgba(255,255,255,0.42); line-height:1.65; max-width:220px; }
+  .footer-social { display:flex; gap:10px; margin-top:24px; }
+  .social-icon { width:34px; height:34px; border:1px solid rgba(255,255,255,0.13); display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:600; color:rgba(255,255,255,0.45); text-decoration:none; transition:all 0.2s; }
+  .social-icon:hover { background:var(--secondary); color:var(--primary); border-color:var(--secondary); }
+  .footer-col-title { font-size:11px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:rgba(255,255,255,0.28); margin-bottom:20px; }
+  .footer-col ul { list-style:none; display:flex; flex-direction:column; gap:10px; }
+  .footer-col ul a { font-size:14px; color:rgba(255,255,255,0.52); text-decoration:none; transition:color 0.2s; }
+  .footer-col ul a:hover { color:var(--secondary); }
+  .footer-bottom { display:flex; align-items:center; justify-content:space-between; padding-top:28px; border-top:1px solid rgba(255,255,255,0.08); font-size:11px; color:rgba(255,255,255,0.22); letter-spacing:0.04em; }
+  .footer-bottom a { color:rgba(255,255,255,0.22); text-decoration:none; }
+  .footer-bottom a:hover { color:var(--secondary); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+  .hero-eyebrow   { animation: fadeUp 0.6s 0.1s both; }
+  .hero-title     { animation: fadeUp 0.6s 0.22s both; }
+  .hero-sub       { animation: fadeUp 0.6s 0.36s both; }
+  .hero-actions   { animation: fadeUp 0.6s 0.48s both; }
+  .hero-stats     { animation: fadeUp 0.6s 0.60s both; }
+  .hero-live-card { animation: fadeUp 0.7s 0.5s both; }
+  .reveal { opacity:0; transform:translateY(22px); transition:opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity:1; transform:none; }
+
+  @media (max-width:1100px) {
+    .hero, .how-layout, .feature-layout, .cta-bg { grid-template-columns:1fr; }
+    .hero-right, .how-right, .feature-img-side { display:none; }
+    .hero-left, .how-left, .feature-text-side { padding:60px 32px; }
+    .games-inner,.standings-inner,.partners-inner,.footer-inner { padding:0 24px; }
+    .cta-bg { padding:60px 32px; }
+    .games-grid { grid-template-columns:repeat(2,1fr); }
+    .standings-layout { grid-template-columns:1fr; }
+    .footer-top { grid-template-columns:1fr 1fr; }
+    nav { padding:0 20px; }
+    .nav-links { display:none; }
+    .thr, .trow { grid-template-columns:36px 1fr 44px 44px 44px; }
+    .thr span:last-child, .rform { display:none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <div class="nav-logo-mark"><img src="https://www.uniliga.gg/wp-content/themes/esport/assets/img/logo.png" alt="Esport Arena" width="36" height=100%></div>
+    <div class="nav-wordmark">UNI<em>LIGA</em></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#">Wettbewerbe</a></li>
+    <li><a href="#">Spiele</a></li>
+    <li><a href="#">Rangliste</a></li>
+    <li><a href="#">Events</a></li>
+    <li><a href="#">Über uns</a></li>
+  </ul>
+  <a href="#" class="nav-cta">Jetzt Anmelden</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Sommersaison 2026 — Anmeldung offen</div>
+    <h1 class="hero-title">SPIELE<br><span class="hl">KÄMPFE</span><br>SIEGE</h1>
+    <p class="hero-sub">Deutschlands größte Hochschul-Esportliga. Über 4.000 Studierende, 600+ Teams, 200+ Hochschulen. Deine Uni. Deine Liga.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn-primary">
+        <svg width="12" height="12" viewBox="0 0 12 12"><polygon points="2,1 11,6 2,11" fill="currentColor"/></svg>
+        Jetzt einschreiben
+      </a>
+      <a href="#" class="btn-outline-white">Live-Stream →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="stat-num">4K<em>+</em></div><div class="stat-label">Aktive Spieler</div></div>
+      <div class="hero-stat"><div class="stat-num">600<em>+</em></div><div class="stat-label">Teams</div></div>
+      <div class="hero-stat"><div class="stat-num">200<em>+</em></div><div class="stat-label">Hochschulen</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img class="hero-img-main" src="https://www.uniliga.gg/wp-content/uploads/2022/11/8T3A5638.jpg" alt="Esport Arena">
+    <div class="hero-right-overlay"></div>
+    <div class="hero-live-card">
+      <div class="live-badge"><div class="live-dot"></div> Live jetzt</div>
+      <div class="live-match-row">
+        <div class="live-team"><div class="live-team-abbr">KIT</div><div class="live-team-name">Karlsruhe</div></div>
+        <div style="text-align:center">
+          <div class="live-score">2&thinsp;:&thinsp;1</div>
+          <div class="live-game-label">League of Legends · 1. Liga</div>
+        </div>
+        <div class="live-team"><div class="live-team-abbr">UEB</div><div class="live-team-name">Berlin</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-band">
+  <div class="ticker-track">
+    <span class="ticker-item">League of Legends </span>
+    <span class="ticker-item">Valorant </span>
+    <span class="ticker-item">Counter-Strike 2 </span>
+    <span class="ticker-item">Rocket League </span>
+    <span class="ticker-item">Overwatch 2 </span>
+    <span class="ticker-item">Rainbow Six Siege </span>
+    <span class="ticker-item">TFT </span>
+    <span class="ticker-item">Schach </span>
+    <span class="ticker-item">Formel 1 </span>
+    <span class="ticker-item">League of Legends </span>
+    <span class="ticker-item">Valorant </span>
+    <span class="ticker-item">Counter-Strike 2 </span>
+    <span class="ticker-item">Rocket League </span>
+    <span class="ticker-item">Overwatch 2 </span>
+    <span class="ticker-item">Rainbow Six Siege </span>
+    <span class="ticker-item">TFT </span>
+    <span class="ticker-item">Schach </span>
+    <span class="ticker-item">Formel 1 </span>
+  </div>
+</div>
+
+<!-- GAMES -->
+<section class="games-section">
+  <div class="games-inner">
+    <div class="games-header reveal">
+      <div>
+        <div class="section-eyebrow">Wettbewerbe</div>
+        <h2 class="section-title"><span class="p">DEINE</span> <span class="s">GAMES</span></h2>
+      </div>
+      <a href="#" class="btn-outline-primary">Alle ansehen →</a>
+    </div>
+    <div class="games-grid reveal">
+      <div class="game-card">
+        <img src="https://www.uniliga.gg/wp-content/uploads/2023/06/LOL-Kopie-300x300.png" alt="League of Legends">
+        <div class="game-overlay"></div>
+        <div class="game-pill">Offen</div>
+        <div class="game-info"><div class="game-name">League of Legends</div><div class="game-teams">84 Teams aktiv</div></div>
+        <div class="game-arrow"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M2 6h8M7 3l3 3-3 3" stroke="#00E9C6" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+      <div class="game-card">
+        <img src="https://www.uniliga.gg/wp-content/uploads/2023/06/Valorant-300x300.png" alt="Valorant">
+        <div class="game-overlay"></div>
+        <div class="game-pill">Offen</div>
+        <div class="game-info"><div class="game-name">Valorant</div><div class="game-teams">62 Teams aktiv</div></div>
+        <div class="game-arrow"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M2 6h8M7 3l3 3-3 3" stroke="#00E9C6" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+      <div class="game-card">
+        <img src="https://www.uniliga.gg/wp-content/uploads/2023/10/CS2_Farbe-300x300.png" alt="CS2">
+        <div class="game-overlay"></div>
+        <div class="game-info"><div class="game-name">Counter-Strike 2</div><div class="game-teams">58 Teams aktiv</div></div>
+        <div class="game-arrow"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M2 6h8M7 3l3 3-3 3" stroke="#00E9C6" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+      <div class="game-card">
+        <img src="https://www.uniliga.gg/wp-content/uploads/2023/06/RL-300x300.png" alt="Rocket League">
+        <div class="game-overlay"></div>
+        <div class="game-info"><div class="game-name">Rocket League</div><div class="game-teams">44 Teams aktiv</div></div>
+        <div class="game-arrow"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M2 6h8M7 3l3 3-3 3" stroke="#00E9C6" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+      <div class="game-card">
+        <img src="https://www.uniliga.gg/wp-content/uploads/2023/06/OW-300x300.png" alt="Overwatch 2">
+        <div class="game-overlay"></div>
+        <div class="game-info"><div class="game-name">Overwatch 2</div><div class="game-teams">36 Teams aktiv</div></div>
+        <div class="game-arrow"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M2 6h8M7 3l3 3-3 3" stroke="#00E9C6" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section">
+  <div class="how-layout">
+    <div class="how-left">
+      <div class="section-eyebrow">So funktioniert's</div>
+      <h2 class="how-left-title">VON NULL<br>ZUR <em>LIGA</em></h2>
+      <div class="steps-list">
+        <div class="step-item active">
+          <div class="step-num">01</div>
+          <div class="step-content"><div class="step-heading">Kostenlos registrieren</div><div class="step-desc">Account erstellen in weniger als 2 Minuten – kostenlos für alle Studierenden an deutschen Hochschulen.</div></div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">02</div>
+          <div class="step-content"><div class="step-heading">Spiel & Team wählen</div><div class="step-desc">Allein oder als Team einschreiben. Wir helfen dir, Mitspieler an deiner Uni zu finden.</div></div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">03</div>
+          <div class="step-content"><div class="step-heading">Liga-Matches spielen</div><div class="step-desc">Studiumskompatible Spieltermine gegen Teams anderer Hochschulen – online, flexibel, kompetitiv.</div></div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">04</div>
+          <div class="step-content"><div class="step-heading">Zum Offline-Finale</div><div class="step-desc">Die besten Teams spielen live bei den großen Offline-Finals um den deutschen Hochschulmeistertitel.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="how-right">
+      <div class="how-img-block">
+        <img src="https://images.unsplash.com/photo-1598550476439-6847785fcea6?w=700&q=80&auto=format&fit=crop" alt="Studierende Gaming">
+        <div class="img-cap"><div class="img-cap-text">E-Sport an der Uni</div></div>
+      </div>
+      <div class="how-img-block">
+        <img src="https://www.uniliga.gg/wp-content/uploads/2022/11/8T3A7941-scaled.jpg" alt="Esport Finale">
+        <div class="img-cap"><div class="img-cap-text">Offline-Finals in Köln</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STANDINGS -->
+<section class="standings-section">
+  <div class="standings-inner">
+    <div class="reveal">
+      <div class="section-eyebrow">Rangliste</div>
+      <h2 class="section-title"><span class="p">1. LIGA</span> <span class="g">TABELLE</span></h2>
+    </div>
+    <div class="standings-layout">
+      <div class="reveal">
+        <div class="table-wrap">
+          <div class="table-tabs">
+            <div class="tab active">League of Legends</div>
+            <div class="tab">Valorant</div>
+            <div class="tab">CS2</div>
+          </div>
+          <div class="thr"><span>#</span><span>Team</span><span style="text-align:center">S</span><span style="text-align:center">N</span><span style="text-align:center">Pts</span><span style="text-align:center">Form</span></div>
+          <div class="trow lead">
+            <div class="rrank top">1</div>
+            <div><div class="rteam-name">KIT SC White</div><div class="rteam-uni">Karlsruher Institut für Technologie</div></div>
+            <div class="rstat b">8</div><div class="rstat">1</div><div class="rstat b">24</div>
+            <div class="rform"><div class="fd w"></div><div class="fd w"></div><div class="fd w"></div><div class="fd l"></div><div class="fd w"></div></div>
+          </div>
+          <div class="trow">
+            <div class="rrank">2</div>
+            <div><div class="rteam-name">Maschsee Mantas</div><div class="rteam-uni">Leibniz Universität Hannover</div></div>
+            <div class="rstat b">7</div><div class="rstat">2</div><div class="rstat b">21</div>
+            <div class="rform"><div class="fd w"></div><div class="fd l"></div><div class="fd w"></div><div class="fd w"></div><div class="fd w"></div></div>
+          </div>
+          <div class="trow">
+            <div class="rrank">3</div>
+            <div><div class="rteam-name">Paderborn E-Sports Blue</div><div class="rteam-uni">Technische Universität München</div></div>
+            <div class="rstat b">6</div><div class="rstat">3</div><div class="rstat b">18</div>
+            <div class="rform"><div class="fd w"></div><div class="fd w"></div><div class="fd l"></div><div class="fd l"></div><div class="fd w"></div></div>
+          </div>
+          <div class="trow">
+            <div class="rrank">4</div>
+            <div><div class="rteam-name">Bremer Brüder</div><div class="rteam-uni">Universität Bremen</div></div>
+            <div class="rstat b">5</div><div class="rstat">4</div><div class="rstat b">15</div>
+            <div class="rform"><div class="fd l"></div><div class="fd w"></div><div class="fd w"></div><div class="fd l"></div><div class="fd w"></div></div>
+          </div>
+          <div class="trow">
+            <div class="rrank">5</div>
+            <div><div class="rteam-name">University eSports Berlin</div><div class="rteam-uni">Technische Universität Berlin</div></div>
+            <div class="rstat b">4</div><div class="rstat">5</div><div class="rstat b">12</div>
+            <div class="rform"><div class="fd l"></div><div class="fd l"></div><div class="fd w"></div><div class="fd w"></div><div class="fd d"></div></div>
+          </div>
+          <div class="trow">
+            <div class="rrank">6</div>
+            <div><div class="rteam-name">AIX eSports</div><div class="rteam-uni">RWTH Aachen University</div></div>
+            <div class="rstat b">3</div><div class="rstat">6</div><div class="rstat b">9</div>
+            <div class="rform"><div class="fd w"></div><div class="fd l"></div><div class="fd l"></div><div class="fd l"></div><div class="fd w"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="side-card">
+          <div class="side-eyebrow">Nächstes Spitzenspiel</div>
+          <div class="side-title">Playoff<br>Hinrunde</div>
+          <img class="side-img" src="https://www.uniliga.gg/wp-content/uploads/2022/11/8T3A4981.jpg" alt="Esport Stage">
+          <div class="vs-row">
+            <div class="vs-team a">KIT</div>
+            <div class="vs-sep">vs</div>
+            <div class="vs-team b">UEH</div>
+          </div>
+          <div class="side-rows">
+            <div class="side-row"><span class="skey">Spiel</span><span class="sval">League of Legends</span></div>
+            <div class="side-row"><span class="skey">Format</span><span class="sval">Best of 3</span></div>
+            <div class="side-row"><span class="skey">Stream</span><span class="sval hl">twitch.tv/uniliga</span></div>
+          </div>
+          <div class="countdown">
+            <div class="cd"><div class="cdn" id="cd-d">02</div><div class="cdl">Tage</div></div>
+            <div class="cd"><div class="cdn" id="cd-h">14</div><div class="cdl">Std</div></div>
+            <div class="cd"><div class="cdn" id="cd-m">38</div><div class="cdl">Min</div></div>
+            <div class="cd"><div class="cdn" id="cd-s">22</div><div class="cdl">Sek</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURE -->
+<section class="feature-section">
+  <div class="feature-layout">
+    <div class="feature-img-side">
+      <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&q=80&auto=format&fit=crop" alt="Studierende bei Esport">
+    </div>
+    <div class="feature-text-side">
+      <div class="section-eyebrow dark">Pioneer-Programm</div>
+      <h2 class="feature-big-title">
+        <span class="p">ESPORT AN</span><br>
+        <span class="s">DEINER UNI</span><br>
+        <span class="p">AUFBAUEN</span>
+      </h2>
+      <p class="feature-body">Du willst Esport an deiner Hochschule etablieren? Wir unterstützen dich beim Aufbau von Teams, Clubs und Vereinen – von der ersten Beratung bis zum eigenen Turnier.</p>
+      <div class="feature-stats">
+        <div class="fstat"><div class="fstat-n">200+</div><div class="fstat-l">Hochschulen</div></div>
+        <div class="fstat"><div class="fstat-n">12</div><div class="fstat-l">Wettbewerbe</div></div>
+        <div class="fstat"><div class="fstat-n">2014</div><div class="fstat-l">Gegründet</div></div>
+        <div class="fstat"><div class="fstat-n">100%</div><div class="fstat-l">Kostenlos</div></div>
+      </div>
+      <a href="#" class="btn-outline-primary" style="align-self:flex-start">Mehr erfahren →</a>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section class="partners-section">
+  <div class="partners-inner">
+    <div class="partners-label">Unsere Partner & Unterstützer</div>
+    <div class="partners-row">
+      <div class="partner-logo">Techniker Krankenkasse</div>
+      <div class="partner-logo">NZXT</div>
+      <div class="partner-logo">FULFIL</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section>
+  <div class="cta-bg">
+    <div class="cta-text reveal">
+      <div class="cta-eyebrow">Bereit loszuspielen?</div>
+      <h2 class="cta-title">TRITT<br>DER <em>LIGA</em><br>BEI</h2>
+      <p class="cta-body">Kostenlos einschreiben, dein Team finden und um die deutsche Hochschulmeisterschaft kämpfen. Jedes Semester neue Chancen.</p>
+    </div>
+    <div class="cta-right reveal">
+      <div class="cta-card">
+        <div class="cta-card-title">Kostenlos anmelden</div>
+        <div class="cta-card-sub">Für alle eingeschriebenen Studierenden an deutschen Hochschulen.</div>
+        <div class="form-row">
+          <input class="form-input" type="text" placeholder="Dein Name">
+          <input class="form-input" type="email" placeholder="Uni-E-Mail-Adresse">
+          <input class="form-input" type="text" placeholder="Deine Hochschule">
+          <select class="form-input" style="appearance:none;cursor:pointer;color:#aaa;">
+            <option value="" disabled selected>Lieblingsspiel wählen …</option>
+            <option>League of Legends</option>
+            <option>Valorant</option>
+            <option>Counter-Strike 2</option>
+            <option>Rocket League</option>
+            <option>Overwatch 2</option>
+          </select>
+        </div>
+        <button class="btn-full">Jetzt kostenlos starten</button>
+        <div class="form-note">Kein Account erforderlich · 100% kostenlos</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo-text">UNI<em>LIGA</em></div>
+        <div class="footer-tagline">Deutschlands größte Hochschul-Esportliga. Von Studierenden gegründet, für Studierende gemacht – seit 2014.</div>
+        <div class="footer-social">
+          <a href="#" class="social-icon">Tw</a>
+          <a href="#" class="social-icon">Ig</a>
+          <a href="#" class="social-icon">Dc</a>
+          <a href="#" class="social-icon">Yt</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Wettbewerbe</div>
+        <ul>
+          <li><a href="#">League of Legends</a></li>
+          <li><a href="#">Valorant</a></li>
+          <li><a href="#">Counter-Strike 2</a></li>
+          <li><a href="#">Rocket League</a></li>
+          <li><a href="#">Alle Spiele</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Community</div>
+        <ul>
+          <li><a href="#">Discord</a></li>
+          <li><a href="#">Twitch</a></li>
+          <li><a href="#">YouTube</a></li>
+          <li><a href="#">Events</a></li>
+          <li><a href="#">News</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Organisation</div>
+        <ul>
+          <li><a href="#">Über uns</a></li>
+          <li><a href="#">Pioneer-Programm</a></li>
+          <li><a href="#">Für Hochschulen</a></li>
+          <li><a href="#">Presse</a></li>
+          <li><a href="#">Kontakt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 UNI Esports GmbH · Grüner Weg 10, 50825 Köln</span>
+      <span><a href="#">Impressum</a> · <a href="#">Datenschutz</a> · <a href="#">AGB</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const obs = new IntersectionObserver(e => e.forEach(x => { if(x.isIntersecting){x.target.classList.add('visible');obs.unobserve(x.target);} }), {threshold:0.1});
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // Countdown
+  const target = new Date(Date.now() + 2*86400000 + 14*3600000 + 38*60000 + 22000);
+  function tick() {
+    const d = target - Date.now(); if(d<=0) return;
+    document.getElementById('cd-d').textContent = String(Math.floor(d/86400000)).padStart(2,'0');
+    document.getElementById('cd-h').textContent = String(Math.floor((d%86400000)/3600000)).padStart(2,'0');
+    document.getElementById('cd-m').textContent = String(Math.floor((d%3600000)/60000)).padStart(2,'0');
+    document.getElementById('cd-s').textContent = String(Math.floor((d%60000)/1000)).padStart(2,'0');
+  }
+  tick(); setInterval(tick, 1000);
+
+  // Steps
+  const steps = document.querySelectorAll('.step-item');
+  steps.forEach(s => s.addEventListener('mouseenter', () => { steps.forEach(x => x.classList.remove('active')); s.classList.add('active'); }));
+
+  // Tabs
+  document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => { document.querySelectorAll('.tab').forEach(x => x.classList.remove('active')); t.classList.add('active'); }));
+</script>
+</body>
+</html>
